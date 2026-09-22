@@ -11,14 +11,17 @@
             "id": "0de1cc6b10339eed",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "archive/Design Journal Archive.md",
-                "mode": "source",
-                "source": false
+                "file": "Brainstorm.canvas",
+                "viewState": {
+                  "x": -285.01466348871674,
+                  "y": 111.52327897634805,
+                  "zoom": -0.7673573399272293
+                }
               },
-              "icon": "lucide-file",
-              "title": "Design Journal Archive"
+              "icon": "lucide-layout-dashboard",
+              "title": "Brainstorm"
             }
           }
         ]
@@ -190,8 +193,8 @@
   },
   "active": "0de1cc6b10339eed",
   "lastOpenFiles": [
-    "Design Journal.md",
     "archive/Design Journal Archive.md",
+    "Design Journal.md",
     "Brainstorm.canvas",
     "archive",
     "Untitled.md",
