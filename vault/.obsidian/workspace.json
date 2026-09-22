@@ -11,17 +11,14 @@
             "id": "0de1cc6b10339eed",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "Brainstorm.canvas",
-                "viewState": {
-                  "x": -285.01466348871674,
-                  "y": 111.52327897634805,
-                  "zoom": -0.7673573399272293
-                }
+                "file": "Design Journal.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "Brainstorm"
+              "icon": "lucide-file",
+              "title": "Design Journal"
             }
           }
         ]
