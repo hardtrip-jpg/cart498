@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cksl6oaec816i"]
+
+[node name="PlayerLobbyItem" type="VBoxContainer" unique_id=315623192]
+custom_maximum_size = Vector2(180, 400)
+propagate_maximum_size = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 822.0
+offset_top = 340.0
+offset_right = -958.0
+offset_bottom = -552.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1499454302]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=275811540]
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 22
+text = "test name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+maximum_font_size = 100

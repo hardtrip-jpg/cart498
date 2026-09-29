@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dln60dcmefrxs"]
+
+[ext_resource type="Script" uid="uid://ds5rcln2so51q" path="res://scenes/mobile/name_label.gd" id="1_448s3"]
+[ext_resource type="Texture2D" uid="uid://bo17xdmiys7ug" path="res://assets/kenney_game-icons/PNG/White/2x/zoom.png" id="1_hlwc6"]
+
+[node name="NameLabel" type="HBoxContainer" unique_id=1178703651]
+alignment = 1
+script = ExtResource("1_448s3")
+
+[node name="Label2" type="Label" parent="." unique_id=1893072078]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Name"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1017362786]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("1_hlwc6")
