@@ -1,0 +1,483 @@
+[gd_scene format=3 uid="uid://c3iubg7psvuky"]
+
+[ext_resource type="PackedScene" uid="uid://dln60dcmefrxs" path="res://scenes/prototypes/name_label.tscn" id="1_a4w4q"]
+[ext_resource type="Texture2D" uid="uid://cb4u3nhbfb1xt" path="res://assets/kenney_board-game-icons/PNG/Double (128px)/skull.png" id="1_le7uy"]
+[ext_resource type="Texture2D" uid="uid://bfwbfuwf4uqms" path="res://assets/kenney_board-game-icons/PNG/Double (128px)/shield.png" id="2_le7uy"]
+[ext_resource type="Texture2D" uid="uid://cs372ycclr2k2" path="res://assets/kenney_game-icons/PNG/White/2x/cross.png" id="4_2kml7"]
+
+[sub_resource type="Theme" id="Theme_oyl5x"]
+default_font_size = 75
+HBoxContainer/constants/separation = 30
+MarginContainer/constants/margin_bottom = 50
+MarginContainer/constants/margin_left = 50
+MarginContainer/constants/margin_right = 50
+MarginContainer/constants/margin_top = 50
+VBoxContainer/constants/separation = 25
+
+[sub_resource type="GDScript" id="GDScript_n12tl"]
+script/source = "extends Control
+"
+
+[sub_resource type="GDScript" id="GDScript_a4w4q"]
+script/source = "extends Control
+
+@onready var role_button: Button = %RoleButton
+
+func _ready() -> void:
+	role_button.pressed.connect(func() -> void: hide())
+
+func _input(event: InputEvent) -> void:
+	if visible:
+		if Input.is_action_just_pressed(\"ui_cancel\"):
+			hide()
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2kml7"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.9137255)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="PlayerScreen" type="Control" unique_id=1742800642]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_oyl5x")
+script = SubResource("GDScript_n12tl")
+
+[node name="room" type="Control" parent="." unique_id=732105390]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="room" unique_id=337591461]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="room/MarginContainer" unique_id=416511590]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="room/MarginContainer/VBoxContainer" unique_id=1440369831]
+layout_mode = 2
+text = "Room Code:"
+horizontal_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="room/MarginContainer/VBoxContainer" unique_id=1970094988]
+layout_mode = 2
+placeholder_text = "Enter Room Code"
+
+[node name="Label2" type="Label" parent="room/MarginContainer/VBoxContainer" unique_id=1866499649]
+layout_mode = 2
+text = "Name:"
+horizontal_alignment = 1
+
+[node name="LineEdit2" type="LineEdit" parent="room/MarginContainer/VBoxContainer" unique_id=441681660]
+layout_mode = 2
+placeholder_text = "Enter Name"
+
+[node name="Button" type="Button" parent="room/MarginContainer" unique_id=1965800872]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Enter"
+
+[node name="lobby" type="Control" parent="." unique_id=802533334]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="lobby" unique_id=2034652804]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="lobby/MarginContainer" unique_id=222013170]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Enter"
+
+[node name="ColorPicker" type="ColorPicker" parent="lobby/MarginContainer" unique_id=2064837946]
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 20
+theme_override_constants/sv_width = 512
+theme_override_constants/sv_height = 512
+picker_shape = 2
+sampler_visible = false
+color_modes_visible = false
+sliders_visible = false
+hex_visible = false
+presets_visible = false
+
+[node name="Label" type="Label" parent="lobby/MarginContainer" unique_id=977962755]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Name"
+
+[node name="tutorial" type="Control" parent="." unique_id=67631064]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="tutorial" unique_id=1260973316]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="tutorial/MarginContainer" unique_id=1218634293]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="tutorial/MarginContainer/VBoxContainer" unique_id=333167675]
+layout_mode = 2
+text = "Name"
+
+[node name="Button" type="Button" parent="tutorial/MarginContainer/VBoxContainer" unique_id=2009955902]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+text = "Hold to see Role"
+
+[node name="dance" type="Control" parent="." unique_id=393082105]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="dance" unique_id=1503096149]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="dance/MarginContainer" unique_id=1328532053]
+layout_mode = 2
+
+[node name="NameLabel" parent="dance/MarginContainer/VBoxContainer" unique_id=1602251886 instance=ExtResource("1_a4w4q")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="dance/MarginContainer/VBoxContainer" unique_id=929692284]
+layout_mode = 2
+size_flags_vertical = 22
+text = "Current Partner:
+name"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="dance/MarginContainer/VBoxContainer" unique_id=610745753]
+layout_mode = 2
+text = "Switch Partner"
+
+[node name="MarginContainer2" type="MarginContainer" parent="dance/MarginContainer/VBoxContainer" unique_id=2998902]
+layout_mode = 2
+size_flags_vertical = 19
+
+[node name="Label3" type="Label" parent="dance/MarginContainer/VBoxContainer" unique_id=916494699]
+layout_mode = 2
+size_flags_vertical = 22
+text = "ability name"
+horizontal_alignment = 1
+
+[node name="Button2" type="Button" parent="dance/MarginContainer/VBoxContainer" unique_id=518482468]
+layout_mode = 2
+text = "Activate Ability"
+
+[node name="nomination" type="Control" parent="." unique_id=952341451]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="nomination" unique_id=924750306]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="nomination/MarginContainer" unique_id=2091576324]
+layout_mode = 2
+
+[node name="NameLabel" parent="nomination/MarginContainer/VBoxContainer" unique_id=1120452326 instance=ExtResource("1_a4w4q")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label3" type="Label" parent="nomination/MarginContainer/VBoxContainer" unique_id=1085375353]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Nominate Someone"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="nomination/MarginContainer/VBoxContainer" unique_id=743971353]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+
+[node name="VBoxContainer" type="VBoxContainer" parent="nomination/MarginContainer/VBoxContainer/ScrollContainer" unique_id=2040408994]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+
+[node name="Button" type="Button" parent="nomination/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1582069487]
+layout_mode = 2
+text = "name"
+
+[node name="Button2" type="Button" parent="nomination/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=153329268]
+layout_mode = 2
+text = "name"
+
+[node name="Button3" type="Button" parent="nomination/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1752186816]
+layout_mode = 2
+text = "name"
+
+[node name="Button4" type="Button" parent="nomination/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1480613530]
+layout_mode = 2
+text = "name"
+
+[node name="Button6" type="Button" parent="nomination/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2093359701]
+layout_mode = 2
+text = "name"
+
+[node name="Button7" type="Button" parent="nomination/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=872735417]
+layout_mode = 2
+text = "name"
+
+[node name="Button8" type="Button" parent="nomination/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=287220087]
+layout_mode = 2
+text = "name"
+
+[node name="Button9" type="Button" parent="nomination/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=233591888]
+layout_mode = 2
+text = "name"
+
+[node name="Button10" type="Button" parent="nomination/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=896630492]
+layout_mode = 2
+text = "name"
+
+[node name="accusation" type="Control" parent="." unique_id=1912681291]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="accusation" unique_id=154080537]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="accusation/MarginContainer" unique_id=1951205342]
+layout_mode = 2
+
+[node name="NameLabel" parent="accusation/MarginContainer/VBoxContainer" unique_id=257773175 instance=ExtResource("1_a4w4q")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="CenterContainer" type="CenterContainer" parent="accusation/MarginContainer/VBoxContainer" unique_id=701166967]
+layout_mode = 2
+size_flags_vertical = 19
+
+[node name="Label" type="Label" parent="accusation/MarginContainer/VBoxContainer/CenterContainer" unique_id=680930779]
+layout_mode = 2
+text = "name
+WAS ACCUSED"
+horizontal_alignment = 1
+
+[node name="voting" type="Control" parent="." unique_id=1632261193]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="voting" unique_id=365387435]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="voting/MarginContainer2" unique_id=446334504]
+layout_mode = 2
+
+[node name="NameLabel" parent="voting/MarginContainer2/VBoxContainer" unique_id=1257352510 instance=ExtResource("1_a4w4q")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="CenterContainer" type="CenterContainer" parent="voting/MarginContainer2/VBoxContainer" unique_id=1222410286]
+layout_mode = 2
+size_flags_vertical = 19
+
+[node name="VBoxContainer" type="VBoxContainer" parent="voting/MarginContainer2/VBoxContainer/CenterContainer" unique_id=586496254]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="CenterContainer" type="CenterContainer" parent="voting/MarginContainer2/VBoxContainer/CenterContainer/VBoxContainer" unique_id=692004978]
+layout_mode = 2
+size_flags_vertical = 19
+
+[node name="Label" type="Label" parent="voting/MarginContainer2/VBoxContainer/CenterContainer/VBoxContainer/CenterContainer" unique_id=1949610740]
+layout_mode = 2
+text = "name
+WAS ACCUSED"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="voting/MarginContainer2/VBoxContainer/CenterContainer/VBoxContainer" unique_id=1847968401]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="voting/MarginContainer2/VBoxContainer/CenterContainer/VBoxContainer" unique_id=1840213526]
+layout_mode = 2
+text = "Vote"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="voting/MarginContainer2/VBoxContainer/CenterContainer/VBoxContainer" unique_id=1592270681]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+
+[node name="Button" type="Button" parent="voting/MarginContainer2/VBoxContainer/CenterContainer/VBoxContainer/VBoxContainer" unique_id=773138916]
+layout_mode = 2
+icon = ExtResource("1_le7uy")
+icon_alignment = 1
+
+[node name="Button2" type="Button" parent="voting/MarginContainer2/VBoxContainer/CenterContainer/VBoxContainer/VBoxContainer" unique_id=1496561566]
+layout_mode = 2
+icon = ExtResource("2_le7uy")
+icon_alignment = 1
+
+[node name="results" type="Control" parent="." unique_id=1249125148]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="results" unique_id=836862824]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="results/MarginContainer" unique_id=276187492]
+layout_mode = 2
+
+[node name="NameLabel" parent="results/MarginContainer/VBoxContainer" unique_id=750582446 instance=ExtResource("1_a4w4q")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Button" type="Button" parent="results/MarginContainer/VBoxContainer" unique_id=633997845]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+text = "Hold to see Role"
+
+[node name="endscreen" type="Control" parent="." unique_id=968463517]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="endscreen" unique_id=1139105094]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="endscreen/MarginContainer" unique_id=2018038156]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "YOU WIN"
+
+[node name="Role" type="Control" parent="." unique_id=160098675]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_a4w4q")
+
+[node name="PanelContainer" type="PanelContainer" parent="Role" unique_id=843149200]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2kml7")
+
+[node name="MarginContainer" type="MarginContainer" parent="Role/PanelContainer" unique_id=549128078]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Role/PanelContainer/MarginContainer" unique_id=1985066170]
+layout_mode = 2
+text = "You are the Vampire! Convert everyone, or have only undead remain to win the game!
+
+Ability: Convert Partner into undead"
+autowrap_mode = 3
+
+[node name="RoleButton" type="Button" parent="Role/PanelContainer/MarginContainer" unique_id=1235114029]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+icon = ExtResource("4_2kml7")

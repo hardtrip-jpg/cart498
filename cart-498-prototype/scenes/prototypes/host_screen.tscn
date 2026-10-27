@@ -1,0 +1,767 @@
+[gd_scene format=3 uid="uid://cwoomxwflvhtd"]
+
+[ext_resource type="FontFile" uid="uid://4cf8ypb6nwxl" path="res://assets/fonts/Beholden/Beholden-Medium.ttf" id="1_0dtpu"]
+[ext_resource type="PackedScene" uid="uid://cksl6oaec816i" path="res://components/PlayerLobbyItem/player_lobby_item.tscn" id="1_ve36y"]
+[ext_resource type="Texture2D" uid="uid://bfwbfuwf4uqms" path="res://assets/kenney_board-game-icons/PNG/Double (128px)/shield.png" id="3_t8fmy"]
+[ext_resource type="Texture2D" uid="uid://cb4u3nhbfb1xt" path="res://assets/kenney_board-game-icons/PNG/Double (128px)/skull.png" id="4_bc6ng"]
+[ext_resource type="Texture2D" uid="uid://cs372ycclr2k2" path="res://assets/kenney_game-icons/PNG/White/2x/cross.png" id="5_owmmv"]
+[ext_resource type="Texture2D" uid="uid://bgmn3tnmwyijn" path="res://assets/kenney_game-icons/PNG/White/1x/gear.png" id="5_t1ba8"]
+
+[sub_resource type="Theme" id="Theme_oyl5x"]
+default_font = ExtResource("1_0dtpu")
+default_font_size = 50
+HBoxContainer/constants/separation = 30
+MarginContainer/constants/margin_bottom = 25
+MarginContainer/constants/margin_left = 25
+MarginContainer/constants/margin_right = 25
+MarginContainer/constants/margin_top = 25
+VBoxContainer/constants/separation = 25
+
+[sub_resource type="GDScript" id="GDScript_0ebjn"]
+script/source = "extends Control
+"
+
+[sub_resource type="GDScript" id="GDScript_ve36y"]
+script/source = "extends Control
+
+@onready var role_button: Button = %RoleButton
+
+func _ready() -> void:
+	role_button.pressed.connect(func() -> void: hide())
+
+func _input(event: InputEvent) -> void:
+	if visible:
+		if Input.is_action_just_pressed(\"ui_cancel\"):
+			hide()
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v7q11"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.89411765)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_mqqdj"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_s5jxm"]
+font_size = 38
+
+[node name="HostScreen" type="Control" unique_id=1742800642]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_oyl5x")
+script = SubResource("GDScript_0ebjn")
+
+[node name="lobby" type="Control" parent="." unique_id=802533334]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="lobby" unique_id=2034652804]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="lobby/MarginContainer" unique_id=1529879187]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="lobby/MarginContainer/VBoxContainer" unique_id=1984056353]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="lobby/MarginContainer/VBoxContainer/CenterContainer" unique_id=1874782631]
+layout_mode = 2
+text = "Room Code:"
+
+[node name="CenterContainer2" type="CenterContainer" parent="lobby/MarginContainer/VBoxContainer" unique_id=1764008124]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="lobby/MarginContainer/VBoxContainer/CenterContainer2" unique_id=894081550]
+layout_mode = 2
+text = "AT4F"
+
+[node name="MarginContainer" type="MarginContainer" parent="lobby/MarginContainer/VBoxContainer" unique_id=354604418]
+layout_mode = 2
+size_flags_vertical = 19
+
+[node name="HBoxContainer" type="HBoxContainer" parent="lobby/MarginContainer/VBoxContainer" unique_id=536436736]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 6
+alignment = 1
+
+[node name="PlayerLobbyItem9" parent="lobby/MarginContainer/VBoxContainer/HBoxContainer" unique_id=391755420 instance=ExtResource("1_ve36y")]
+layout_mode = 2
+
+[node name="settings" type="Control" parent="." unique_id=825678973]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_ve36y")
+
+[node name="MarginContainer" type="MarginContainer" parent="settings" unique_id=790174484]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="PanelContainer" type="PanelContainer" parent="settings/MarginContainer" unique_id=2050903649]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v7q11")
+
+[node name="RoleButton" type="Button" parent="settings/MarginContainer/PanelContainer" unique_id=1070822302]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+icon = ExtResource("5_owmmv")
+
+[node name="CenterContainer" type="CenterContainer" parent="settings/MarginContainer/PanelContainer" unique_id=1466033550]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="settings/MarginContainer/PanelContainer/CenterContainer" unique_id=605142240]
+layout_mode = 2
+text = "This is the settings page"
+
+[node name="tutorial" type="Control" parent="." unique_id=67631064]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="tutorial" unique_id=429447360]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="tutorial/PanelContainer" unique_id=1955084544]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="tutorial/PanelContainer/MarginContainer" unique_id=1653828707]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="tutorial/PanelContainer/MarginContainer/VBoxContainer" unique_id=1075396843]
+layout_mode = 2
+text = "Tutorial Cutscene (please imagine it)"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="tutorial/PanelContainer/MarginContainer/VBoxContainer" unique_id=1203026814]
+layout_mode = 2
+size_flags_vertical = 19
+theme_override_font_sizes/normal_font_size = 30
+text = "Welcome everyone to my ball! Now I have just been informed by my concierge that one of you is a Vampire, with the explicit goak to convert everyone at this gathering into a member of their undead legion. I dont mind, just keep the party light. 
+
+I understand some of you are new to my ball, so let me introduce you to the rules. 
+
+Every song will follow the same structure. We will start with a dancing phase, followed by a discussion phase. During the dancing, you can look down at your device to either switch partners or activate your abilities. Once your abilitues have been activated, you may no longer switch partners for the rest of the song. That doesnt mean your partner wont abandon by the way. 
+
+Following the dancing phase, you will have the opportunity to discuss, accuse, and vote each other out of the party. Once either humans or undead are left, the party will end and you will all go home. No exceptions! 
+
+At any point during the game, if you are unsure of your ability, your role, or your team, simply click on the question mark icon and I will remind you of yourself in private. 
+
+Without further ado, please press the Reveal Role icon on your screen to see what role you have been assigned. "
+
+[node name="Label3" type="Label" parent="tutorial/PanelContainer/MarginContainer/VBoxContainer" unique_id=1039542332]
+layout_mode = 2
+text = "Ready?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="tutorial/PanelContainer/MarginContainer/VBoxContainer" unique_id=1688112967]
+layout_mode = 2
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="tutorial/PanelContainer/MarginContainer" unique_id=1543369734]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="ColorRect" type="ColorRect" parent="tutorial" unique_id=417937308]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="dance" type="Control" parent="." unique_id=393082105]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="dance" unique_id=1503096149]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="dance/MarginContainer" unique_id=1823545463]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="dance/MarginContainer/VBoxContainer" unique_id=1798842548]
+layout_mode = 2
+text = "Time Left - 1:30"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="dance/MarginContainer/VBoxContainer" unique_id=981303852]
+layout_mode = 2
+size_flags_vertical = 19
+
+[node name="Label" type="Label" parent="dance/MarginContainer/VBoxContainer/CenterContainer" unique_id=1232710780]
+layout_mode = 2
+text = "Dancing Cutscene"
+
+[node name="nomination" type="Control" parent="." unique_id=952341451]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="nomination" unique_id=924750306]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="nomination/MarginContainer" unique_id=1264096796]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="nomination/MarginContainer/VBoxContainer" unique_id=1835622253]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Time - 2:30"
+
+[node name="CenterContainer" type="CenterContainer" parent="nomination/MarginContainer/VBoxContainer" unique_id=2088879755]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+
+[node name="Label2" type="Label" parent="nomination/MarginContainer/VBoxContainer/CenterContainer" unique_id=968895109]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "2 People must Nominate the same person"
+label_settings = SubResource("LabelSettings_mqqdj")
+
+[node name="Label2" type="Label" parent="nomination/MarginContainer/VBoxContainer" unique_id=880858836]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Nominations Possible Left: 2"
+label_settings = SubResource("LabelSettings_s5jxm")
+
+[node name="accusation" type="Control" parent="." unique_id=1912681291]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="accusation" unique_id=154080537]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="accusation/MarginContainer" unique_id=715799170]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="accusation/MarginContainer/VBoxContainer" unique_id=1577726146]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Time - 1:15"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="accusation/MarginContainer/VBoxContainer" unique_id=370969108]
+layout_mode = 2
+size_flags_vertical = 19
+theme_override_constants/separation = 200
+
+[node name="VBoxContainer" type="VBoxContainer" parent="accusation/MarginContainer/VBoxContainer/HBoxContainer" unique_id=264491659]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="accusation/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=184646022]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="accusation/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=969904169]
+custom_minimum_size = Vector2(0, 250)
+custom_maximum_size = Vector2(1000, 300)
+layout_mode = 2
+text = "name"
+horizontal_alignment = 1
+vertical_alignment = 3
+autowrap_mode = 3
+resize_font_to_fit = true
+maximum_font_size = 300
+
+[node name="CenterContainer" type="CenterContainer" parent="accusation/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1999415372]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="accusation/MarginContainer/VBoxContainer/HBoxContainer/CenterContainer" unique_id=2082374512]
+layout_mode = 2
+
+[node name="PlayerLobbyItem" parent="accusation/MarginContainer/VBoxContainer/HBoxContainer/CenterContainer/HBoxContainer" unique_id=1535816525 instance=ExtResource("1_ve36y")]
+layout_mode = 2
+
+[node name="PlayerLobbyItem2" parent="accusation/MarginContainer/VBoxContainer/HBoxContainer/CenterContainer/HBoxContainer" unique_id=1070103668 instance=ExtResource("1_ve36y")]
+layout_mode = 2
+
+[node name="voting" type="Control" parent="." unique_id=1632261193]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="voting" unique_id=1561045602]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="voting/MarginContainer" unique_id=1013282029]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="voting/MarginContainer/VBoxContainer2" unique_id=1275253189]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Time - :45"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="voting/MarginContainer/VBoxContainer2" unique_id=822996947]
+layout_mode = 2
+size_flags_vertical = 19
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1758050120]
+layout_mode = 2
+size_flags_horizontal = 22
+size_flags_vertical = 19
+alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/VBoxContainer" unique_id=137124000]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/VBoxContainer" unique_id=259692933]
+custom_minimum_size = Vector2(0, 250)
+custom_maximum_size = Vector2(1000, 300)
+layout_mode = 2
+text = "name"
+horizontal_alignment = 1
+vertical_alignment = 3
+autowrap_mode = 3
+resize_font_to_fit = true
+maximum_font_size = 300
+
+[node name="MarginContainer" type="MarginContainer" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1456133391]
+visible = false
+layout_mode = 2
+size_flags_vertical = 19
+
+[node name="HBoxContainer" type="HBoxContainer" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=680748143]
+custom_maximum_size = Vector2(1880, 384)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 6
+alignment = 1
+
+[node name="PlayerLobbyItem" type="VBoxContainer" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer" unique_id=1673176022]
+custom_maximum_size = Vector2(180, 400)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem" unique_id=304659172]
+layout_mode = 2
+texture = ExtResource("3_t8fmy")
+expand_mode = 4
+
+[node name="ColorRect" type="ColorRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem" unique_id=1499454302]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem" unique_id=275811540]
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 22
+text = "adaadasd"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="PlayerLobbyItem4" type="VBoxContainer" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer" unique_id=218989615]
+custom_maximum_size = Vector2(180, 400)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem4" unique_id=15252456]
+layout_mode = 2
+texture = ExtResource("3_t8fmy")
+expand_mode = 4
+
+[node name="ColorRect" type="ColorRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem4" unique_id=180505370]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem4" unique_id=475294270]
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 22
+text = "adaadasd"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="PlayerLobbyItem5" type="VBoxContainer" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer" unique_id=2032509752]
+custom_maximum_size = Vector2(180, 400)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem5" unique_id=2005160745]
+layout_mode = 2
+texture = ExtResource("4_bc6ng")
+expand_mode = 4
+
+[node name="ColorRect" type="ColorRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem5" unique_id=1019816341]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem5" unique_id=265784160]
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 22
+text = "adaadasd"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="PlayerLobbyItem6" type="VBoxContainer" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer" unique_id=1074380125]
+modulate = Color(1, 1, 1, 0.13725491)
+custom_maximum_size = Vector2(180, 400)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem6" unique_id=1919777160]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+texture = ExtResource("5_owmmv")
+expand_mode = 4
+
+[node name="ColorRect" type="ColorRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem6" unique_id=2002551850]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem6" unique_id=1656586727]
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 22
+text = "adaadasd"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="PlayerLobbyItem7" type="VBoxContainer" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer" unique_id=384670213]
+modulate = Color(1, 1, 1, 0.13725491)
+custom_maximum_size = Vector2(180, 400)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem7" unique_id=1870754591]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+texture = ExtResource("5_owmmv")
+expand_mode = 4
+
+[node name="ColorRect" type="ColorRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem7" unique_id=204764943]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem7" unique_id=318189178]
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 22
+text = "adaadasd"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="PlayerLobbyItem8" type="VBoxContainer" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer" unique_id=291914361]
+custom_maximum_size = Vector2(180, 400)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem8" unique_id=1813042309]
+modulate = Color(0.30980393, 1, 1, 1)
+layout_mode = 2
+texture = ExtResource("3_t8fmy")
+expand_mode = 4
+
+[node name="ColorRect" type="ColorRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem8" unique_id=1383248493]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem8" unique_id=1001000310]
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 22
+text = "adaadasd"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="PlayerLobbyItem9" type="VBoxContainer" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer" unique_id=1499933327]
+modulate = Color(1, 1, 1, 0.13725491)
+custom_maximum_size = Vector2(180, 400)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem9" unique_id=987917712]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+texture = ExtResource("5_owmmv")
+expand_mode = 4
+
+[node name="ColorRect" type="ColorRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem9" unique_id=2056645570]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem9" unique_id=1267256987]
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 22
+text = "adaadasd"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="PlayerLobbyItem2" type="VBoxContainer" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer" unique_id=1968593786]
+custom_maximum_size = Vector2(180, 400)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem2" unique_id=1114443199]
+layout_mode = 2
+texture = ExtResource("4_bc6ng")
+expand_mode = 4
+
+[node name="ColorRect" type="ColorRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem2" unique_id=2116937733]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem2" unique_id=2041046141]
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 22
+text = "adaadasd"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="PlayerLobbyItem3" type="VBoxContainer" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer" unique_id=263639568]
+custom_maximum_size = Vector2(180, 400)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem3" unique_id=950904526]
+layout_mode = 2
+texture = ExtResource("3_t8fmy")
+expand_mode = 4
+
+[node name="ColorRect" type="ColorRect" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem3" unique_id=637687056]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="voting/MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/PlayerLobbyItem3" unique_id=1183857536]
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 22
+text = "adaadasd"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="results" type="Control" parent="." unique_id=1249125148]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="results" unique_id=261222518]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="results/CenterContainer" unique_id=83993005]
+layout_mode = 2
+text = "these are the results for this round"
+horizontal_alignment = 1
+
+[node name="endscreen" type="Control" parent="." unique_id=968463517]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="endscreen" unique_id=1139105094]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="endscreen/MarginContainer" unique_id=520031821]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="CenterContainer" type="CenterContainer" parent="endscreen/MarginContainer/VBoxContainer" unique_id=848872221]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+
+[node name="Label" type="Label" parent="endscreen/MarginContainer/VBoxContainer/CenterContainer" unique_id=78905647]
+layout_mode = 2
+text = "these are the results for the game"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="endscreen/MarginContainer/VBoxContainer" unique_id=406072183]
+layout_mode = 2
+alignment = 1
+
+[node name="Button" type="Button" parent="endscreen/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1759993922]
+layout_mode = 2
+text = "new game"
+
+[node name="Button2" type="Button" parent="endscreen/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1191963729]
+layout_mode = 2
+text = "menu"
+
+[node name="SettingsButton" type="Button" parent="." unique_id=1665954284]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+icon = ExtResource("5_t1ba8")
+icon_alignment = 1

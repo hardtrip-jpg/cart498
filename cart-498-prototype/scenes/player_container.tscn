@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://d0naw1me6p7hm"]
+
+[ext_resource type="FontFile" uid="uid://4cf8ypb6nwxl" path="res://assets/fonts/Beholden/Beholden-Medium.ttf" id="1_a7xq8"]
+[ext_resource type="Script" uid="uid://clabe44lkqwik" path="res://scenes/player_container.gd" id="1_gv8qy"]
+[ext_resource type="Texture2D" uid="uid://b1drmtcdk3rnn" path="res://assets/player_avatars/PlayerAvatars_Black.png" id="2_gv8qy"]
+[ext_resource type="Texture2D" uid="uid://b0wbv6hffrcg1" path="res://assets/kenney_board-game-icons/PNG/Default (64px)/skull.png" id="2_ldo80"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ldo80"]
+font = ExtResource("1_a7xq8")
+outline_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+
+[node name="PlayerContainer" type="Control" unique_id=1561123087]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 100)
+custom_maximum_size = Vector2(60, -1)
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 0
+size_flags_vertical = 3
+script = ExtResource("1_gv8qy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=308423021]
+custom_maximum_size = Vector2(60, -1)
+layout_mode = 1
+offset_right = 60.0
+offset_bottom = 106.0
+alignment = 2
+
+[node name="VotingIcon" type="TextureRect" parent="VBoxContainer" unique_id=1708293357]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+texture = ExtResource("2_ldo80")
+
+[node name="PlayerName" type="Label" parent="VBoxContainer" unique_id=1620854196]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 20
+text = "David"
+label_settings = SubResource("LabelSettings_ldo80")
+horizontal_alignment = 1
+minimum_font_size = 13
+
+[node name="PlayerAvatar" type="TextureRect" parent="VBoxContainer" unique_id=272622723]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("2_gv8qy")

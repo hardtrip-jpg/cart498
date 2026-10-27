@@ -11,14 +11,17 @@
             "id": "0de1cc6b10339eed",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "Design Journal.md",
-                "mode": "source",
-                "source": false
+                "file": "Design Master.canvas",
+                "viewState": {
+                  "x": -315.7725460873636,
+                  "y": -324.1580627036726,
+                  "zoom": -1.0378274487546115
+                }
               },
-              "icon": "lucide-file",
-              "title": "Design Journal"
+              "icon": "lucide-layout-dashboard",
+              "title": "Design Master"
             }
           }
         ]
@@ -190,13 +193,28 @@
   },
   "active": "0de1cc6b10339eed",
   "lastOpenFiles": [
-    "archive/Design Journal Archive.md",
-    "Design Journal.md",
-    "Brainstorm.canvas",
-    "archive",
+    "Mood Board.canvas",
+    "assets/Pasted image 20261027021238.png",
+    "assets/Pasted image 20261027014108.png",
+    "assets/Pasted image 20261027014030.png",
+    "Design Master.canvas",
+    "Tech Master.canvas",
+    "assets/Pasted image 20261026234234.png",
+    "assets/ink-crimson-32x.png",
+    "assets/Pasted image 20261026222713.png",
+    "assets/Pasted image 20261026222623.png",
+    "assets/Pasted image 20261026222254.png",
+    "assets/Pasted image 20261026222122.png",
+    "assets/Pasted image 20261026222052.png",
+    "journals/October 20, 2026.md",
+    "research/Fonts Research.md",
     "Untitled.md",
-    "assets/58d2653a-b617-4f52-8940-deca1b9a013e_2500x921-3333765564.jpg",
-    "assets/UPA-3986415336.jpg",
+    "journals/Sept 16, 2026.md",
+    "Design Journal.md",
+    "journals",
+    "Design.md",
+    "archive/Design Journal Archive.md",
+    "archive",
     "assets/58d2653a-b617-4f52-8940-deca1b9a013e_2500x921-3333765564.jpg.crdownload",
     "assets/UPA-3986415336.jpg.crdownload",
     "research",

@@ -1,0 +1,13 @@
+{
+	"nodes":[
+		{"id":"2e22dab05ce5eb2d","x":-480,"y":-760,"width":440,"height":160,"type":"text","text":"# Multiplayer Manager\n\n"},
+		{"id":"ec36f128e76a8829","x":-660,"y":-384,"width":380,"height":244,"type":"text","text":"# Host Scene\n\nManages game logic and proceedings. Singleton\n"},
+		{"id":"0a06444c35dba757","x":140,"y":-404,"width":250,"height":60,"type":"text","text":"Player Scene\n"},
+		{"id":"112bfafaa2dd6a3a","x":-920,"y":-760,"width":320,"height":160,"type":"text","text":"# Menu Scene\n\nSends scene creation request"}
+	],
+	"edges":[
+		{"id":"dc0ec339b8e2b6ba","fromNode":"2e22dab05ce5eb2d","fromSide":"bottom","toNode":"ec36f128e76a8829","toSide":"top","label":"creates scene"},
+		{"id":"91611e58aeee8712","fromNode":"2e22dab05ce5eb2d","fromSide":"bottom","toNode":"0a06444c35dba757","toSide":"top","label":"creates scene"},
+		{"id":"8738660554a7799c","fromNode":"112bfafaa2dd6a3a","fromSide":"right","toNode":"2e22dab05ce5eb2d","toSide":"left"}
+	]
+}

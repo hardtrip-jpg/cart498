@@ -17,23 +17,34 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-GameManager="*uid://cuccwb4ltns71"
+HostManager="*uid://jd7fbklg02bs"
 MultiplayerManager="*uid://ctxms1s0pqvll"
 
 [display]
 
 window/size/viewport_width=1980
 window/size/viewport_height=1080
+window/stretch/mode="viewport"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/tube/plugin.cfg")
 
 [file_customization]
 
 folder_colors={
+"res://addons/": "gray",
 "res://assets/": "red",
 "res://components/": "purple",
 "res://global/": "orange",
 "res://scenes/": "blue"
 }
+
+[gui]
+
+fonts/dynamic_fonts/use_oversampling=false
+theme/default_font_antialiasing=0
 
 [physics]
 
@@ -41,6 +52,7 @@ folder_colors={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

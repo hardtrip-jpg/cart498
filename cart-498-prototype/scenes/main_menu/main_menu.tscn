@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://dqhils1hpl7i6"]
 
 [ext_resource type="Script" uid="uid://cujl3gie3agd1" path="res://scenes/main_menu/main_menu.gd" id="1_o5suf"]
-[ext_resource type="Texture2D" uid="uid://bqqaj5cofibuf" path="res://assets/BittenBall_Logos.svg" id="2_xbcly"]
+[ext_resource type="Theme" uid="uid://chlnkbertyww3" path="res://addons/ornate-theme/ornate-theme.tres" id="2_ob46e"]
+[ext_resource type="Texture2D" uid="uid://dh8tpau6jb0sk" path="res://assets/nordseher-mountains-6531264.png" id="2_uqeha"]
+[ext_resource type="Texture2D" uid="uid://bph7vdmu472dq" path="res://assets/BittenBall_Logo_bit.png" id="3_uqeha"]
+[ext_resource type="FontFile" uid="uid://4cf8ypb6nwxl" path="res://assets/fonts/Beholden/Beholden-Medium.ttf" id="5_wem23"]
 
-[sub_resource type="Theme" id="Theme_ekxnf"]
-default_font_size = 50
-MarginContainer/constants/margin_bottom = 50
-MarginContainer/constants/margin_left = 50
-MarginContainer/constants/margin_right = 50
-MarginContainer/constants/margin_top = 50
-VBoxContainer/constants/separation = 25
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wwjal"]
+color = Color(1, 1, 1, 1)
+grow_begin = -10.0
+grow_end = -10.0
 
 [node name="MainMenu" type="Control" unique_id=58483522]
 layout_mode = 3
@@ -18,36 +18,87 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_ekxnf")
 script = ExtResource("1_o5suf")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=167085426]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1629295486]
+texture_filter = 1
+custom_minimum_size = Vector2(1000, 1000)
+propagate_maximum_size = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+stretch = true
+stretch_shrink = 3
 
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=266571385]
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1204830352]
+handle_input_locally = false
+size = Vector2i(660, 360)
+render_target_update_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=2117090918]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_uqeha")
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="SubViewportContainer/SubViewport" unique_id=167085426]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -104.0
+offset_right = 192.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_ob46e")
+
+[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/CenterContainer" unique_id=266571385]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=931144524]
+[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/CenterContainer/PanelContainer" unique_id=931144524]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/CenterContainer/PanelContainer/MarginContainer" unique_id=165677883]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=165677883]
+[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=193577875]
+texture_filter = 1
+custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
+texture = ExtResource("3_uqeha")
+expand_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=193577875]
+[node name="HSeparator" type="HSeparator" parent="SubViewportContainer/SubViewport/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1997881743]
 layout_mode = 2
-texture = ExtResource("2_xbcly")
+theme_override_constants/separation = 14
+theme_override_styles/separator = SubResource("StyleBoxLine_wwjal")
 
-[node name="HostButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1395835445]
+[node name="HostButton" type="Button" parent="SubViewportContainer/SubViewport/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1395835445]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("5_wem23")
 text = "Host"
 
-[node name="JoinButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1221548081]
+[node name="JoinButton" type="Button" parent="SubViewportContainer/SubViewport/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1221548081]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("5_wem23")
 text = "Join"
