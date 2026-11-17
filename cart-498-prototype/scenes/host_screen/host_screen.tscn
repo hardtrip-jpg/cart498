@@ -15,6 +15,7 @@
 [ext_resource type="FontFile" uid="uid://b2abpngpib1dk" path="res://assets/fonts/Beholden/Beholden-Bold-Italic.ttf" id="8_bc6ng"]
 [ext_resource type="Texture2D" uid="uid://c31v72ke4f5l6" path="res://assets/player_avatars/PlayerAvatars_Blue.png" id="8_v8lms"]
 [ext_resource type="Texture2D" uid="uid://duga5vojtf6d2" path="res://assets/kenney_game-icons/PNG/White/1x/phone.png" id="12_fxh2m"]
+[ext_resource type="Texture2D" uid="uid://dvnquj1fp070o" path="res://assets/kenney_game-icons/PNG/White/1x/target.png" id="17_fv3g4"]
 [ext_resource type="Texture2D" uid="uid://gv7nqllny4vp" path="res://assets/kenney_game-icons/PNG/White/1x/arrowLeft.png" id="17_yqu2l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n2gmp"]
@@ -62,10 +63,6 @@ _data = {
 &"dancingcrowd": SubResource("Animation_ejnc7")
 }
 
-[sub_resource type="LabelSettings" id="LabelSettings_t8fmy"]
-font = ExtResource("8_bc6ng")
-font_size = 32
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ejnc7"]
 
 [sub_resource type="Animation" id="Animation_fv3g4"]
@@ -106,6 +103,15 @@ _data = {
 &"RESET": SubResource("Animation_fv3g4"),
 &"phone_animation": SubResource("Animation_6ny6g")
 }
+
+[sub_resource type="LabelSettings" id="LabelSettings_t8fmy"]
+font = ExtResource("8_bc6ng")
+font_size = 25
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_yqu2l"]
+color = Color(1, 1, 1, 0.9019608)
+grow_begin = 10.0
+grow_end = 10.0
 
 [node name="HostScreen" type="Control" unique_id=1626306723]
 layout_mode = 3
@@ -204,7 +210,6 @@ vertical_alignment = 1
 
 [node name="Tutorial" type="Control" parent="SubViewportContainer/SubViewport/Control" unique_id=1841741749]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -587,10 +592,13 @@ vertical_alignment = 1
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 546.6667
+offset_top = -188.0
+offset_right = 663.6667
+offset_bottom = -94.0
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/TimerHolder" unique_id=211754826]
@@ -601,40 +609,20 @@ theme_override_constants/separation = -3
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "Time Left"
-horizontal_alignment = 1
+horizontal_alignment = 2
 
 [node name="TimeLabel" type="Label" parent="SubViewportContainer/SubViewport/Control/TimerHolder/VBoxContainer" unique_id=1662231372]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "165"
-horizontal_alignment = 1
+horizontal_alignment = 2
 script = ExtResource("7_t8fmy")
-
-[node name="PhaseLabel" type="Label" parent="SubViewportContainer/SubViewport/Control" unique_id=262738680]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 15.0
-offset_top = -350.0
-offset_right = 114.0
-offset_bottom = -317.0
-grow_vertical = 0
-text = "NOMINATION"
-label_settings = SubResource("LabelSettings_t8fmy")
-horizontal_alignment = 1
 
 [node name="SettingsButton" type="Button" parent="SubViewportContainer/SubViewport/Control" unique_id=32094037]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -25.0
+offset_right = 25.0
 offset_bottom = 25.0
-grow_horizontal = 0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ejnc7")
 icon = ExtResource("4_gv4tk")
 autowrap_mode = 2
@@ -675,6 +663,112 @@ texture = ExtResource("17_yqu2l")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport/Control/PhoneIcon" unique_id=715164364]
 libraries/ = SubResource("AnimationLibrary_asdvo")
 autoplay = &"phone_animation"
+
+[node name="PhaseTimeline" type="Control" parent="SubViewportContainer/SubViewport/Control" unique_id=453789726]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 277.0
+offset_top = 8.0
+offset_right = 317.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline" unique_id=1385135832]
+layout_mode = 0
+offset_left = -162.66667
+offset_right = 264.3333
+offset_bottom = 26.0
+alignment = 1
+
+[node name="DancePhaseLabel" type="Label" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=262738680]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "DANCE"
+label_settings = SubResource("LabelSettings_t8fmy")
+horizontal_alignment = 1
+
+[node name="DanceTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=805298603]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("17_fv3g4")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=1646428136]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_yqu2l")
+
+[node name="NominationPhaseLabel" type="Label" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=1512602151]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "NOMINATION"
+label_settings = SubResource("LabelSettings_t8fmy")
+horizontal_alignment = 1
+
+[node name="NominationTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=222755758]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("17_fv3g4")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="HSeparator2" type="HSeparator" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=1442944840]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_yqu2l")
+
+[node name="AccusationPhaseLabel" type="Label" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=81432828]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "ACCUSATION"
+label_settings = SubResource("LabelSettings_t8fmy")
+horizontal_alignment = 1
+
+[node name="AccusationTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=1622130275]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("17_fv3g4")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="HSeparator3" type="HSeparator" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=1914426386]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_yqu2l")
+
+[node name="VotingPhaseLabel" type="Label" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=578193391]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "VOTING"
+label_settings = SubResource("LabelSettings_t8fmy")
+horizontal_alignment = 1
+
+[node name="VotingTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=1393272264]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("17_fv3g4")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="HSeparator4" type="HSeparator" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=1253140424]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_yqu2l")
+
+[node name="ResultsPhaseLabel" type="Label" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=566017143]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "VOTING"
+label_settings = SubResource("LabelSettings_t8fmy")
+horizontal_alignment = 1
+
+[node name="ResultsTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/PhaseTimeline/HBoxContainer" unique_id=802762602]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("17_fv3g4")
+expand_mode = 3
+stretch_mode = 3
 
 [node name="HostTimer" type="Timer" parent="." unique_id=973691117]
 unique_name_in_owner = true
