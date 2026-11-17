@@ -1,26 +1,111 @@
 [gd_scene format=3 uid="uid://cbl0m34cfugnw"]
 
-[ext_resource type="Theme" uid="uid://chlnkbertyww3" path="res://addons/ornate-theme/ornate-theme.tres" id="1_km1oj"]
+[ext_resource type="Theme" uid="uid://b1kqrk6a4rw1o" path="res://global/main_theme.tres" id="1_hr3j6"]
 [ext_resource type="Script" uid="uid://bgoolkqlj5gib" path="res://scenes/host_screen/host_screen.gd" id="1_mlg8b"]
 [ext_resource type="Texture2D" uid="uid://dou0vybme10oj" path="res://assets/12019-castle-79311.png" id="2_hfljj"]
 [ext_resource type="Texture2D" uid="uid://diruxsmenfr3o" path="res://assets/crowd.png" id="3_km1oj"]
+[ext_resource type="Texture2D" uid="uid://dlphvg82vxl4a" path="res://assets/12019-castle-79311-light.png" id="4_ejnc7"]
 [ext_resource type="Texture2D" uid="uid://d3715h2xsf8gq" path="res://assets/kenney_game-icons/PNG/White/gear.png" id="4_gv4tk"]
+[ext_resource type="Script" uid="uid://bl12505hm5k2i" path="res://scenes/host_screen/room_code_holder.gd" id="4_hr3j6"]
 [ext_resource type="Texture2D" uid="uid://b0v5o3wgimsws" path="res://assets/player_avatars/PlayerAvatars_Yellow.png" id="5_b353o"]
 [ext_resource type="PackedScene" uid="uid://d0naw1me6p7hm" path="res://scenes/player_container.tscn" id="5_ve36y"]
 [ext_resource type="Texture2D" uid="uid://dxlhhe8colgu8" path="res://assets/player_avatars/PlayerAvatars_Purple.png" id="6_35cro"]
-[ext_resource type="FontFile" uid="uid://dvmtvyjha84x4" path="res://assets/fonts/Beholden/Beholden-Medium-Italic.ttf" id="7_owmmv"]
 [ext_resource type="Script" uid="uid://e40oho044vdj" path="res://scenes/host_screen/time_label.gd" id="7_t8fmy"]
 [ext_resource type="Texture2D" uid="uid://dvgj5ufhe3u78" path="res://assets/player_avatars/PlayerAvatars_White.png" id="7_v8lms"]
 [ext_resource type="FontFile" uid="uid://b2abpngpib1dk" path="res://assets/fonts/Beholden/Beholden-Bold-Italic.ttf" id="8_bc6ng"]
 [ext_resource type="Texture2D" uid="uid://c31v72ke4f5l6" path="res://assets/player_avatars/PlayerAvatars_Blue.png" id="8_v8lms"]
+[ext_resource type="Texture2D" uid="uid://duga5vojtf6d2" path="res://assets/kenney_game-icons/PNG/White/1x/phone.png" id="12_fxh2m"]
+[ext_resource type="Texture2D" uid="uid://gv7nqllny4vp" path="res://assets/kenney_game-icons/PNG/White/1x/arrowLeft.png" id="17_yqu2l"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_bc6ng"]
-font = ExtResource("7_owmmv")
-font_size = 32
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n2gmp"]
+bg_color = Color(0, 0, 0, 0.58431375)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_hr3j6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crowd:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ejnc7"]
+resource_name = "dancingcrowd"
+length = 3.0000000000000004
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crowd:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3),
+"transitions": PackedFloat32Array(0.84089655, 0.84089655, 0.84089655, 0.84089655, 0.84089655, 0.84089655, 0.84089655),
+"update": 0,
+"values": [Vector2(-65, 10), Vector2(-21, -30), Vector2(21, 10), Vector2(65, -30), Vector2(21, 10), Vector2(-21, -30), Vector2(-65, 10)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fxh2m"]
+_data = {
+&"RESET": SubResource("Animation_hr3j6"),
+&"dancingcrowd": SubResource("Animation_ejnc7")
+}
 
 [sub_resource type="LabelSettings" id="LabelSettings_t8fmy"]
 font = ExtResource("8_bc6ng")
 font_size = 32
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ejnc7"]
+
+[sub_resource type="Animation" id="Animation_fv3g4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Arrow:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6ny6g"]
+resource_name = "phone_animation"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Arrow:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(0.6597537, 0.6597537, 0.6597537),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(20, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_asdvo"]
+_data = {
+&"RESET": SubResource("Animation_fv3g4"),
+&"phone_animation": SubResource("Animation_6ny6g")
+}
 
 [node name="HostScreen" type="Control" unique_id=1626306723]
 layout_mode = 3
@@ -52,7 +137,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_km1oj")
+theme = ExtResource("1_hr3j6")
 script = ExtResource("1_mlg8b")
 
 [node name="Background" type="TextureRect" parent="SubViewportContainer/SubViewport/Control" unique_id=1866843231]
@@ -67,17 +152,35 @@ grow_vertical = 2
 texture = ExtResource("2_hfljj")
 stretch_mode = 6
 
+[node name="BackgroundLight" type="TextureRect" parent="SubViewportContainer/SubViewport/Control" unique_id=1426970715]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -67.333336
+offset_bottom = 67.66666
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_ejnc7")
+stretch_mode = 6
+
 [node name="RoomCodeHolder" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=269006588]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -20.0
-offset_top = 14.0
-offset_right = 20.0
-offset_bottom = 54.0
+offset_left = -340.66666
+offset_top = 40.0
+offset_right = 343.3333
+offset_bottom = 116.0
 grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.275, 1.275)
+offset_transform_rotation = 0.06632251
+theme_override_styles/panel = SubResource("StyleBoxFlat_n2gmp")
+script = ExtResource("4_hr3j6")
 
 [node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Control/RoomCodeHolder" unique_id=673895056]
 layout_mode = 2
@@ -121,7 +224,7 @@ color = Color(0.011764706, 0.011764706, 0.011764706, 0.6666667)
 [node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Control/Tutorial" unique_id=1655439267]
 layout_mode = 0
 offset_right = 660.0
-offset_bottom = 244.33334
+offset_bottom = 194.66667
 theme_override_constants/margin_bottom = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/Tutorial/MarginContainer" unique_id=632156005]
@@ -161,10 +264,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -66.5
-offset_top = -111.0
-offset_right = 66.5
-offset_bottom = -11.0
+offset_left = -234.0
+offset_top = -141.33333
+offset_right = 243.0
+offset_bottom = -41.333313
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -222,10 +325,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -176.0
-offset_top = -178.66667
-offset_right = 176.0
-offset_bottom = -78.66669
+offset_left = -176.33333
+offset_top = -193.0
+offset_right = 175.66669
+offset_bottom = -93.0
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -284,18 +387,6 @@ text = "Tyler"
 [node name="PlayerAvatar" parent="SubViewportContainer/SubViewport/Control/PlayersHolderVoting/PlayerContainer5/VBoxContainer" parent_id_path=PackedInt32Array(945962114, 308423021) index="2" unique_id=272622723]
 texture = ExtResource("8_v8lms")
 
-[node name="SettingsButton" type="Button" parent="SubViewportContainer/SubViewport/Control" unique_id=32094037]
-visible = false
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -36.0
-offset_bottom = 39.0
-grow_horizontal = 0
-icon = ExtResource("4_gv4tk")
-icon_alignment = 1
-
 [node name="Dance" type="Control" parent="SubViewportContainer/SubViewport/Control" unique_id=620136713]
 unique_name_in_owner = true
 visible = false
@@ -311,6 +402,8 @@ layout_mode = 0
 offset_top = -67.333336
 offset_right = 660.0
 offset_bottom = 427.66666
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.2, 1.2)
 texture = ExtResource("3_km1oj")
 
 [node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Control/Dance" unique_id=332447908]
@@ -318,12 +411,19 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -34.666626
+offset_left = 0.66666675
+offset_top = -10.3333435
+offset_right = 0.666687
+offset_bottom = -44.99997
 grow_horizontal = 2
 grow_vertical = 2
 text = "Look at your phones to act!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport/Control/Dance" unique_id=557087990]
+libraries/ = SubResource("AnimationLibrary_fxh2m")
+autoplay = &"dancingcrowd"
 
 [node name="Nomination" type="Control" parent="SubViewportContainer/SubViewport/Control" unique_id=1529992445]
 unique_name_in_owner = true
@@ -371,19 +471,23 @@ color = Color(0.011764706, 0.011764706, 0.011764706, 0.6666667)
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 75.85185
-offset_top = 168.5432
-offset_right = 135.85185
+offset_top = 168.54321
+offset_right = 160.85185
 offset_bottom = 268.5432
 offset_transform_enabled = true
-offset_transform_scale = Vector2(3, 3)
-offset_transform_rotation = -0.064577185
+offset_transform_position = Vector2(-170, 0)
+offset_transform_scale = Vector2(2.5, 2.5)
+offset_transform_rotation = -6.2831855
 
-[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Control/Accusation" unique_id=1059192564]
+[node name="AccusedByLabel" type="Label" parent="SubViewportContainer/SubViewport/Control/Accusation" unique_id=1059192564]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 218.66666
 offset_top = 192.0
 offset_right = 419.66666
 offset_bottom = 225.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 180)
 text = "was accused by"
 
 [node name="PlayerContainerNominator1" parent="SubViewportContainer/SubViewport/Control/Accusation" unique_id=1496079602 instance=ExtResource("5_ve36y")]
@@ -394,7 +498,15 @@ offset_top = 105.84361
 offset_right = 517.4568
 offset_bottom = 205.84361
 offset_transform_enabled = true
+offset_transform_position = Vector2(220, 0)
 offset_transform_scale = Vector2(1.5, 1.5)
+offset_transform_rotation = 6.2831855
+
+[node name="PlayerName" parent="SubViewportContainer/SubViewport/Control/Accusation/PlayerContainerNominator1/VBoxContainer" parent_id_path=PackedInt32Array(1496079602, 308423021) index="1" unique_id=1620854196]
+text = "Sophie"
+
+[node name="PlayerAvatar" parent="SubViewportContainer/SubViewport/Control/Accusation/PlayerContainerNominator1/VBoxContainer" parent_id_path=PackedInt32Array(1496079602, 308423021) index="2" unique_id=272622723]
+texture = ExtResource("5_b353o")
 
 [node name="PlayerContainerNominator2" parent="SubViewportContainer/SubViewport/Control/Accusation" unique_id=1968021871 instance=ExtResource("5_ve36y")]
 unique_name_in_owner = true
@@ -404,6 +516,14 @@ offset_top = 186.51027
 offset_right = 615.1235
 offset_bottom = 286.51025
 offset_transform_enabled = true
+offset_transform_position = Vector2(130, 0)
+offset_transform_rotation = 6.2831855
+
+[node name="PlayerName" parent="SubViewportContainer/SubViewport/Control/Accusation/PlayerContainerNominator2/VBoxContainer" parent_id_path=PackedInt32Array(1968021871, 308423021) index="1" unique_id=1620854196]
+text = "Zhang"
+
+[node name="PlayerAvatar" parent="SubViewportContainer/SubViewport/Control/Accusation/PlayerContainerNominator2/VBoxContainer" parent_id_path=PackedInt32Array(1968021871, 308423021) index="2" unique_id=272622723]
+texture = ExtResource("6_35cro")
 
 [node name="Voting" type="Control" parent="SubViewportContainer/SubViewport/Control" unique_id=176729050]
 unique_name_in_owner = true
@@ -429,14 +549,6 @@ alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 text = "Kill David?"
-label_settings = SubResource("LabelSettings_bc6ng")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label2" type="Label" parent="SubViewportContainer/SubViewport/Control/Voting/VBoxContainer" unique_id=1468255402]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Use your screen to vote"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -515,6 +627,55 @@ text = "NOMINATION"
 label_settings = SubResource("LabelSettings_t8fmy")
 horizontal_alignment = 1
 
+[node name="SettingsButton" type="Button" parent="SubViewportContainer/SubViewport/Control" unique_id=32094037]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -25.0
+offset_bottom = 25.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ejnc7")
+icon = ExtResource("4_gv4tk")
+autowrap_mode = 2
+icon_alignment = 1
+
+[node name="PhoneIcon" type="Control" parent="SubViewportContainer/SubViewport/Control" unique_id=211569641]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Phone" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/PhoneIcon" unique_id=1344550934]
+layout_mode = 0
+offset_left = 245.33333
+offset_top = 197.33334
+offset_right = 295.3333
+offset_bottom = 247.33336
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("12_fxh2m")
+
+[node name="Arrow" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/PhoneIcon" unique_id=1078192460]
+layout_mode = 0
+offset_left = 314.66666
+offset_top = 197.33334
+offset_right = 364.66666
+offset_bottom = 247.33336
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("17_yqu2l")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport/Control/PhoneIcon" unique_id=715164364]
+libraries/ = SubResource("AnimationLibrary_asdvo")
+autoplay = &"phone_animation"
+
 [node name="HostTimer" type="Timer" parent="." unique_id=973691117]
 unique_name_in_owner = true
 wait_time = 70.0
@@ -530,3 +691,5 @@ one_shot = true
 [editable path="SubViewportContainer/SubViewport/Control/PlayersHolderVoting/PlayerContainer3"]
 [editable path="SubViewportContainer/SubViewport/Control/PlayersHolderVoting/PlayerContainer4"]
 [editable path="SubViewportContainer/SubViewport/Control/PlayersHolderVoting/PlayerContainer5"]
+[editable path="SubViewportContainer/SubViewport/Control/Accusation/PlayerContainerNominator1"]
+[editable path="SubViewportContainer/SubViewport/Control/Accusation/PlayerContainerNominator2"]

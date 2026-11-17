@@ -25,37 +25,50 @@
 
 [sub_resource type="StyleBoxEmpty" id="2"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lb5d8"]
-content_margin_left = 7.0
-content_margin_top = 7.0
-content_margin_right = 4.0
-content_margin_bottom = 7.0
-texture = ExtResource("3_nochh")
-texture_margin_left = 9.0
-texture_margin_top = 7.0
-texture_margin_right = 9.0
-texture_margin_bottom = 7.0
-region_rect = Rect2(0, 0, 23, 15)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5seab"]
+load_path = "res://.godot/imported/ornate.png-e9abb96dbb0bd9af76f4261ed742cb90.ctex"
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5dp0k"]
-texture = ExtResource("3_nochh")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eyrh4"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+texture = SubResource("CompressedTexture2D_5seab")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+region_rect = Rect2(18, 66, 12, 12)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_eyrh4"]
+load_path = "res://.godot/imported/ornate.png-e9abb96dbb0bd9af76f4261ed742cb90.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_62caa"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+texture = SubResource("CompressedTexture2D_eyrh4")
 texture_margin_left = 7.0
 texture_margin_top = 7.0
 texture_margin_right = 7.0
 texture_margin_bottom = 7.0
 region_rect = Rect2(0, 80, 16, 16)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d6vg6"]
-content_margin_left = 7.0
-content_margin_top = 7.0
-content_margin_right = 4.0
-content_margin_bottom = 7.0
-texture = ExtResource("3_nochh")
-texture_margin_left = 10.0
-texture_margin_top = 7.0
-texture_margin_right = 10.0
-texture_margin_bottom = 7.0
-region_rect = Rect2(0, 17, 23, 15)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_j1dkj"]
+load_path = "res://.godot/imported/ornate.png-e9abb96dbb0bd9af76f4261ed742cb90.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6ilul"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+texture = SubResource("CompressedTexture2D_j1dkj")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+region_rect = Rect2(18, 66, 12, 12)
 
 [sub_resource type="FontFile" id="66"]
 fallbacks = Array[Font]([ExtResource("2_5dp0k")])
@@ -315,6 +328,14 @@ texture_margin_right = 2.0
 texture_margin_bottom = 2.0
 expand_margin_right = 3.0
 region_rect = Rect2(73, 34, 7, 5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5dp0k"]
+texture = ExtResource("3_nochh")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+region_rect = Rect2(0, 80, 16, 16)
 
 [sub_resource type="AtlasTexture" id="31"]
 atlas = ExtResource("3_nochh")
@@ -581,9 +602,9 @@ Button/constants/outline_size = 0
 Button/fonts/font = ExtResource("7_nochh")
 Button/styles/disabled = SubResource("1")
 Button/styles/focus = SubResource("2")
-Button/styles/hover = SubResource("StyleBoxTexture_lb5d8")
-Button/styles/normal = SubResource("StyleBoxTexture_5dp0k")
-Button/styles/pressed = SubResource("StyleBoxTexture_d6vg6")
+Button/styles/hover = SubResource("StyleBoxTexture_eyrh4")
+Button/styles/normal = SubResource("StyleBoxTexture_62caa")
+Button/styles/pressed = SubResource("StyleBoxTexture_6ilul")
 CheckBox/colors/font_color = Color(0.88, 0.88, 0.88, 1)
 CheckBox/colors/font_color_disabled = Color(0.901961, 0.901961, 0.901961, 0.117647)
 CheckBox/colors/font_color_hover = Color(0.94, 0.94, 0.94, 1)
@@ -1045,7 +1066,6 @@ size_flags_vertical = 3
 
 [node name="TutorialButtonTimer" type="Timer" parent="SubViewportContainer/SubViewport/Control/MainViewer/Tutorial" unique_id=1581681492]
 unique_name_in_owner = true
-wait_time = 2.0
 one_shot = true
 
 [node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Control/MainViewer/Tutorial" unique_id=277029216]
@@ -1076,7 +1096,7 @@ layout_mode = 2
 [node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/MainViewer/Tutorial/MarginContainer/TutorialPanel/PanelContainer/VBoxContainer" unique_id=1738834062]
 layout_mode = 2
 bbcode_enabled = true
-text = "You are the [color=red]VAMPIRE[/color]"
+text = "You are the [color=green]SEER[/color]"
 fit_content = true
 horizontal_alignment = 1
 
@@ -1086,7 +1106,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Control/MainViewer/Tutorial/MarginContainer/TutorialPanel/PanelContainer/VBoxContainer" unique_id=1274536360]
 layout_mode = 2
 theme_override_font_sizes/font_size = 29
-text = "You can convert your current dance partner to your team once a dance."
+text = "You can check if your current dance partner is a Vampire."
 autowrap_mode = 3
 
 [node name="SkipTutorial" type="Button" parent="SubViewportContainer/SubViewport/Control/MainViewer/Tutorial/MarginContainer/TutorialPanel" unique_id=173114774]
@@ -1134,8 +1154,29 @@ text = "Switch Partner"
 [node name="AbilityButton" type="Button" parent="SubViewportContainer/SubViewport/Control/MainViewer/Dance/MarginContainer/VBoxContainer" unique_id=857832855]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9236922, 0, 0.12535173, 1)
-text = "Convert"
+theme_override_colors/font_color = Color(0.32462656, 0.9999997, 0.43677965, 1)
+text = "Check"
+
+[node name="AbilityReveal" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control/MainViewer/Dance/MarginContainer/VBoxContainer" unique_id=377272693]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="AbilityName" type="Label" parent="SubViewportContainer/SubViewport/Control/MainViewer/Dance/MarginContainer/VBoxContainer/AbilityReveal" unique_id=348248508]
+unique_name_in_owner = true
+layout_mode = 2
+text = "David"
+
+[node name="Label4" type="Label" parent="SubViewportContainer/SubViewport/Control/MainViewer/Dance/MarginContainer/VBoxContainer/AbilityReveal" unique_id=1508248561]
+layout_mode = 2
+text = "is a"
+
+[node name="Label3" type="Label" parent="SubViewportContainer/SubViewport/Control/MainViewer/Dance/MarginContainer/VBoxContainer/AbilityReveal" unique_id=1734809657]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89248157, 0, 0.18767908, 1)
+text = "VAMPIRE"
 
 [node name="Nomination" type="MarginContainer" parent="SubViewportContainer/SubViewport/Control/MainViewer" unique_id=1844960780]
 unique_name_in_owner = true
@@ -1264,7 +1305,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 bbcode_enabled = true
-text = "[color=red]VAMPIRES[/color] win!"
+text = "[color=green]DANCERS[/color] win!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1298,6 +1339,11 @@ grow_vertical = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/RoleView/MarginContainer" unique_id=1621617157]
 layout_mode = 2
 
+[node name="RoleScreenHide" type="Button" parent="SubViewportContainer/SubViewport/Control/RoleView/MarginContainer/VBoxContainer" unique_id=1711532461]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X"
+
 [node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/RoleView/MarginContainer/VBoxContainer" unique_id=297794074]
 layout_mode = 2
 size_flags_vertical = 3
@@ -1308,7 +1354,7 @@ layout_mode = 2
 [node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/RoleView/MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=336619110]
 layout_mode = 2
 bbcode_enabled = true
-text = "You are the [color=red]VAMPIRE[/color]"
+text = "You are the [color=green]SEER[/color]"
 fit_content = true
 horizontal_alignment = 1
 
@@ -1318,10 +1364,5 @@ layout_mode = 2
 [node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Control/RoleView/MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1819073486]
 layout_mode = 2
 theme_override_font_sizes/font_size = 29
-text = "You can convert your current dance partner to your team once a dance."
+text = "You can check if your current dance partner is a Vampire."
 autowrap_mode = 3
-
-[node name="RoleScreenHide" type="Button" parent="SubViewportContainer/SubViewport/Control/RoleView/MarginContainer/VBoxContainer" unique_id=1711532461]
-unique_name_in_owner = true
-layout_mode = 2
-text = "X"

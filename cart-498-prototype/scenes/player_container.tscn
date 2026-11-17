@@ -11,19 +11,24 @@ outline_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
 
 [node name="PlayerContainer" type="Control" unique_id=1561123087]
 texture_filter = 1
-custom_minimum_size = Vector2(60, 100)
-custom_maximum_size = Vector2(60, -1)
+custom_minimum_size = Vector2(85, 100)
+custom_maximum_size = Vector2(85, -1)
 layout_mode = 3
 anchors_preset = 0
+offset_right = 85.0
+offset_bottom = 153.0
 size_flags_horizontal = 0
 size_flags_vertical = 3
 script = ExtResource("1_gv8qy")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=308423021]
-custom_maximum_size = Vector2(60, -1)
+custom_maximum_size = Vector2(85, -1)
 layout_mode = 1
-offset_right = 60.0
-offset_bottom = 106.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 alignment = 2
 
 [node name="VotingIcon" type="TextureRect" parent="VBoxContainer" unique_id=1708293357]
@@ -46,3 +51,5 @@ minimum_font_size = 13
 unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("2_gv8qy")
+expand_mode = 5
+stretch_mode = 5

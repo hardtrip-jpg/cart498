@@ -38,6 +38,8 @@ extends Control
 @onready var switch_button: Button = %SwitchButton
 @onready var ability_button: Button = %AbilityButton
 @onready var name_label: Label = %NameLabel
+@onready var ability_reveal: HBoxContainer = %AbilityReveal
+@onready var ability_name: Label = %AbilityName
 
 @onready var nomination_confirm: Button = %NominationConfirm
 @onready var nomination_deny: Button = %NominationDeny
@@ -52,9 +54,11 @@ extends Control
 
 @onready var main_viewer: VBoxContainer = %MainViewer
 
+
+var cur_name : int = 0
+
 func _ready() -> void:
 	#get_window().size = Vector2(1080, 1980)
-	
 	
 	background.modulate = Color("#352b42")
 	
@@ -118,21 +122,33 @@ func end_tutorial() -> void:
 func generate_name() -> void:
 	randomize()
 	var pick := randi_range(1, 5)
+	while pick == cur_name:
+		pick = randi_range(1, 5)
+	cur_name = pick
 	match pick:
 		1:
 			name_label.text = "David"
+			ability_name.text = "David"
 		2:
 			name_label.text = "Sophie"
+			ability_name.text = "Sophie"
 		3:
 			name_label.text = "Zhang"
+			ability_name.text = "Zhang"
 		4:
 			name_label.text = "Candice"
+			ability_name.text = "Candice"
 		5:
 			name_label.text = "Tyler"
+			ability_name.text = "Tyler"
 		_:
 			name_label.text = "Missingno"
 
 func end_dance() -> void:
+	switch_button.disabled = true
+	ability_button.hide()
+	ability_reveal.show()
+	await get_tree().create_timer(2).timeout
 	dance.hide()
 	nomination.show()
 

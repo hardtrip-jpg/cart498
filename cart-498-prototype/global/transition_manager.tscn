@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b1buhlyj5w30d"]
+
+[ext_resource type="Script" uid="uid://bkkopw1cyof3f" path="res://global/transition_manager.gd" id="1_hgghq"]
+[ext_resource type="PackedScene" uid="uid://d01gd8f2fyd1d" path="res://addons/TransitionKit/transitions/t_cells_2.tscn" id="1_ub0in"]
+[ext_resource type="Texture2D" uid="uid://b0pmaf4w25ses" path="res://addons/TransitionKit/src/texture/transition_shape/noise/cell_03.tres" id="2_hgghq"]
+
+[node name="TransitionManager" type="CanvasLayer" unique_id=1602148916]
+script = ExtResource("1_hgghq")
+
+[node name="TCells2" parent="." unique_id=1255611342 instance=ExtResource("1_ub0in")]
+unique_name_in_owner = true
+offset_transform_enabled = true
+mouse_filter = 2
+base_color = Color(0.053140268, 1.4913012e-06, 0.04294327, 1)
+factor = 0.0
+shape_texture = ExtResource("2_hgghq")
