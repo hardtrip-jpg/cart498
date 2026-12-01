@@ -107,6 +107,8 @@ _data = {
 [sub_resource type="LabelSettings" id="LabelSettings_t8fmy"]
 font = ExtResource("8_bc6ng")
 font_size = 25
+outline_size = 8
+outline_color = Color(0, 0, 0, 0.6039216)
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_yqu2l"]
 color = Color(1, 1, 1, 0.9019608)
@@ -137,6 +139,7 @@ size = Vector2i(660, 360)
 render_target_update_mode = 4
 
 [node name="Control" type="Control" parent="SubViewportContainer/SubViewport" unique_id=174880296]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -173,6 +176,7 @@ stretch_mode = 6
 
 [node name="RoomCodeHolder" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=269006588]
 unique_name_in_owner = true
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -193,6 +197,8 @@ layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/RoomCodeHolder/MarginContainer" unique_id=1947428174]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_rotation = -0.06632251
 
 [node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Control/RoomCodeHolder/MarginContainer/VBoxContainer" unique_id=105459056]
 layout_mode = 2
@@ -210,6 +216,7 @@ vertical_alignment = 1
 
 [node name="Tutorial" type="Control" parent="SubViewportContainer/SubViewport/Control" unique_id=1841741749]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -499,9 +506,9 @@ text = "was accused by"
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 457.4568
-offset_top = 105.84361
-offset_right = 517.4568
-offset_bottom = 205.84361
+offset_top = 136.84361
+offset_right = 542.4568
+offset_bottom = 236.84363
 offset_transform_enabled = true
 offset_transform_position = Vector2(220, 0)
 offset_transform_scale = Vector2(1.5, 1.5)
@@ -517,9 +524,9 @@ texture = ExtResource("5_b353o")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 555.1235
-offset_top = 186.51027
-offset_right = 615.1235
-offset_bottom = 286.51025
+offset_top = 217.51027
+offset_right = 640.1235
+offset_bottom = 317.51028
 offset_transform_enabled = true
 offset_transform_position = Vector2(130, 0)
 offset_transform_rotation = 6.2831855
@@ -540,20 +547,29 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/Voting" unique_id=1332446361]
+[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control/Voting" unique_id=1559299141]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -66.666626
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 0
 alignment = 1
 
-[node name="VotingNameLabel" type="Label" parent="SubViewportContainer/SubViewport/Control/Voting/VBoxContainer" unique_id=1996990891]
+[node name="VotingNameLabel" type="Label" parent="SubViewportContainer/SubViewport/Control/Voting/HBoxContainer" unique_id=1996990891]
+unique_name_in_owner = true
+modulate = Color(1, 0.019607844, 0.28235295, 1)
+layout_mode = 2
+text = "Kill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VotingNameLabel2" type="Label" parent="SubViewportContainer/SubViewport/Control/Voting/HBoxContainer" unique_id=460383011]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Kill David?"
+text = " David?"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -576,15 +592,26 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.011764706, 0.011764706, 0.011764706, 0.6666667)
 
-[node name="ResultsLabel" type="Label" parent="SubViewportContainer/SubViewport/Control/Results" unique_id=315893241]
-unique_name_in_owner = true
+[node name="ResultsLabel" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control/Results" unique_id=1582824740]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "David was voted to be killed"
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="ResultsLabel" type="Label" parent="SubViewportContainer/SubViewport/Control/Results/ResultsLabel" unique_id=315893241]
+layout_mode = 2
+text = "David was voted to be "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultsLabel2" type="Label" parent="SubViewportContainer/SubViewport/Control/Results/ResultsLabel" unique_id=209093934]
+modulate = Color(1, 0.019607844, 0.28235295, 1)
+layout_mode = 2
+text = "killed"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -592,14 +619,14 @@ vertical_alignment = 1
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 546.6667
-offset_top = -188.0
-offset_right = 663.6667
-offset_bottom = -94.0
-grow_vertical = 2
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -117.0
+offset_bottom = 94.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/TimerHolder" unique_id=211754826]
 layout_mode = 2
@@ -607,7 +634,7 @@ theme_override_constants/separation = -3
 
 [node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Control/TimerHolder/VBoxContainer" unique_id=2102131398]
 layout_mode = 2
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 22
 text = "Time Left"
 horizontal_alignment = 2
 

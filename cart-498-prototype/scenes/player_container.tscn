@@ -7,7 +7,8 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_ldo80"]
 font = ExtResource("1_a7xq8")
-outline_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+outline_size = 7
+outline_color = Color(0, 0, 0, 0.49803922)
 
 [node name="PlayerContainer" type="Control" unique_id=1561123087]
 texture_filter = 1
