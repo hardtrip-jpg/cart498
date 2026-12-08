@@ -43,6 +43,11 @@ extends Control
 @onready var results_phase_label: Label = %ResultsPhaseLabel
 @onready var results_texture: TextureRect = %ResultsTexture
 
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("ui_accept"):
+		host_timer.stop()
+		host_timer.timeout.emit()
+
 func _ready() -> void:
 	get_tree().create_timer(2, true).timeout.connect(end_room)
 	room_code_holder.animate()
@@ -63,7 +68,7 @@ func end_room() -> void:
 	get_tree().create_timer(1.5, true).timeout.connect(func() -> void: player_container_5.modulate = Color.WHITE)
 	get_tree().create_timer(2, true).timeout.connect(func() -> void: player_container_3.modulate = Color.WHITE)
 	get_tree().create_timer(4, true).timeout.connect(func() -> void: player_container.modulate = Color.WHITE)
-	get_tree().create_timer(15, true).timeout.connect(end_tutorial)
+	get_tree().create_timer(3, true).timeout.connect(end_tutorial)
 	
 func end_tutorial() -> void:
 	TransitionManager.transition()

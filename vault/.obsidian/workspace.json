@@ -4,27 +4,45 @@
     "type": "split",
     "children": [
       {
-        "id": "e97590845b9f2944",
+        "id": "c0065b3b9960ff00",
         "type": "tabs",
         "children": [
           {
-            "id": "0de1cc6b10339eed",
+            "id": "0fd69fde160750d8",
             "type": "leaf",
             "state": {
               "type": "canvas",
               "state": {
-                "file": "Design Master.canvas",
+                "file": "Design Board.canvas",
                 "viewState": {
-                  "x": -315.7725460873636,
-                  "y": -324.1580627036726,
-                  "zoom": -1.0378274487546115
+                  "x": -789.4586396554754,
+                  "y": 1783.725805953597,
+                  "zoom": -1.0541718294787825
                 }
               },
               "icon": "lucide-layout-dashboard",
-              "title": "Design Master"
+              "title": "Design Board"
+            }
+          },
+          {
+            "id": "2b11031735cae460",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "Design Board.canvas",
+                "viewState": {
+                  "x": -1577.636413536711,
+                  "y": 649.475881242881,
+                  "zoom": -1.4193201874532004
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "Design Board"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -191,14 +209,44 @@
       "bases:Create new base": false
     }
   },
-  "active": "0de1cc6b10339eed",
+  "active": "2b11031735cae460",
   "lastOpenFiles": [
-    "Mood Board.canvas",
+    "assets/BittenBall_Logos.svg",
+    "research/Mood Board Explanation.md",
+    "research/User Persona 1.md",
+    "research/User Persona 2.md",
+    "research/User Persona 3.md",
+    "research/Feedback 3.md",
+    "Design Board.canvas",
+    "research/Feedback 2.md",
+    "archive/Sept 16, 2026.md",
+    "flow/Host Screen.md",
+    "flow/Player Screen.md",
+    "research/Feedback 1.md",
+    "flow/Host - Lobby Screen.md",
+    "flow/Player - Avatar Pick.md",
+    "design/Avatars.md",
+    "design",
+    "archive/Design Master.canvas",
+    "research/Fonts Research.md",
+    "Untitled.base",
+    "flow/Player - Code Enter.md",
+    "flow/Host - Tutorial.md",
+    "flow/Main Menu.md",
+    "flow/Player - Ending.md",
+    "flow/Player - Voting.md",
+    "flow/Player - Nomination.md",
+    "flow/Player - Accusation.md",
+    "flow/Player - Dance.md",
+    "flow/Player - Role Screen.md",
+    "flow/Host - Ending.md",
+    "flow/Host - Voting.md",
+    "flow",
+    "archive/Mood Board.canvas",
+    "archive/Tech Master.canvas",
     "assets/Pasted image 20261027021238.png",
     "assets/Pasted image 20261027014108.png",
     "assets/Pasted image 20261027014030.png",
-    "Design Master.canvas",
-    "Tech Master.canvas",
     "assets/Pasted image 20261026234234.png",
     "assets/ink-crimson-32x.png",
     "assets/Pasted image 20261026222713.png",
@@ -206,19 +254,11 @@
     "assets/Pasted image 20261026222254.png",
     "assets/Pasted image 20261026222122.png",
     "assets/Pasted image 20261026222052.png",
-    "journals/October 20, 2026.md",
-    "research/Fonts Research.md",
-    "Untitled.md",
-    "journals/Sept 16, 2026.md",
-    "Design Journal.md",
     "journals",
-    "Design.md",
-    "archive/Design Journal Archive.md",
     "archive",
     "assets/58d2653a-b617-4f52-8940-deca1b9a013e_2500x921-3333765564.jpg.crdownload",
     "assets/UPA-3986415336.jpg.crdownload",
     "research",
-    "Welcome.md",
     "assets"
   ]
 }
