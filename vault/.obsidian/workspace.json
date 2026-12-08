@@ -28,17 +28,14 @@
             "id": "2b11031735cae460",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "Design Board.canvas",
-                "viewState": {
-                  "x": -2036.3839593767918,
-                  "y": -377.85048947617815,
-                  "zoom": -1.3258890760605224
-                }
+                "file": "flow/Host - Tutorial.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "Design Board"
+              "icon": "lucide-file",
+              "title": "Host - Tutorial"
             }
           }
         ],
@@ -211,8 +208,11 @@
   },
   "active": "2b11031735cae460",
   "lastOpenFiles": [
-    "research/Mood Board Explanation.md",
+    "flow/Host - Settings.md",
     "Design Board.canvas",
+    "flow/Host Screen.md",
+    "flow/Player Screen.md",
+    "research/Mood Board Explanation.md",
     "assets/BittenBall_Logos.svg",
     "research/User Persona 1.md",
     "research/User Persona 2.md",
@@ -220,8 +220,6 @@
     "research/Feedback 3.md",
     "research/Feedback 2.md",
     "archive/Sept 16, 2026.md",
-    "flow/Host Screen.md",
-    "flow/Player Screen.md",
     "research/Feedback 1.md",
     "flow/Host - Lobby Screen.md",
     "flow/Player - Avatar Pick.md",
