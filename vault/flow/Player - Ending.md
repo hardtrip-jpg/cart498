@@ -1,0 +1,1 @@
+Show the same results shown on the host screen

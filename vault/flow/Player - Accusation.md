@@ -1,0 +1,1 @@
+The screen should only have the defaults, but players should have no options available to them.
